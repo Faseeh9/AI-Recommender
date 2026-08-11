@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Movie Recommender — Preference & Similarity Matching System</title>
+  <meta name="description" content="AI Recommendation Logic system using Hybrid Rule-Based Filtering, Jaccard Similarity, and Cosine Vector Scoring.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container">
+      <div class="nav-brand">
+        <div class="icon-glow">🎬</div>
+        <div>
+          <h1>AI Movie Recommender</h1>
+          <div class="subtitle">Hybrid Logic Engine: Rules + Jaccard Set Overlap + Cosine Vector Matching</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="container">
+    <div class="main-grid">
+
+      <!-- Sidebar Controls Panel -->
+      <aside class="panel">
+        <div class="panel-title">
+          <span>⚙️</span> Match Preferences
+        </div>
+
+        <!-- Text / Keyword Search -->
+        <div class="form-group">
+          <label for="search-input" class="form-label">Search Keywords or Plot Themes</label>
+          <input type="text" id="search-input" class="search-box" placeholder="e.g. mind-bending space adventure...">
+        </div>
+
+        <!-- Genres Selection -->
+        <div class="form-group">
+          <label class="form-label">Filter & Match Genres</label>
+          <div id="genres-grid" class="pill-grid">
+            <!-- Dynamic Genre Pills Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Tags Selection -->
+        <div class="form-group">
+          <label class="form-label">Interest & Style Tags</label>
+          <div id="tags-grid" class="pill-grid">
+            <!-- Dynamic Tag Pills Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Min IMDb Rating Slider -->
+        <div class="form-group">
+          <label for="rating-slider" class="form-label">Minimum IMDb Rating</label>
+          <div class="slider-container">
+            <input type="range" id="rating-slider" class="range-slider" min="0" max="9.5" step="0.1" value="7.5">
+            <span id="rating-val" class="slider-val">7.5★</span>
+          </div>
+        </div>
+
+        <!-- Min Year Slider -->
+        <div class="form-group">
+          <label for="year-slider" class="form-label">Earliest Release Year</label>
+          <div class="slider-container">
+            <input type="range" id="year-slider" class="range-slider" min="1970" max="2024" step="1" value="1990">
+            <span id="year-val" class="slider-val">1990</span>
+          </div>
+        </div>
+
+        <!-- Algorithm Switcher -->
+        <div class="form-group">
+          <label for="algorithm-select" class="form-label">Matching Algorithm Logic</label>
+          <select id="algorithm-select" class="select-dropdown">
+            <option value="hybrid" selected>Hybrid (Rules + Jaccard + Cosine Vector)</option>
+            <option value="jaccard">Jaccard Similarity Only (Categorical Set)</option>
+            <option value="cosine">Cosine Similarity Only (Vector Space)</option>
+            <option value="rule_only">Rule-Based Filtering Only (Rating/Year)</option>
+          </select>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="btn-submit" class="btn-recommend">
+          <span>⚡</span> Compute Recommendations
+        </button>
+      </aside>
+
+      <!-- Recommendation Cards Container -->
+      <section>
+        <div class="results-header">
+          <h2 class="results-title">Recommended Movies</h2>
+          <span id="result-count" class="count-badge">Loading dataset options...</span>
+        </div>
+
+        <div id="cards-container" class="cards-grid">
+          <!-- Dynamic Recommendation Cards Rendered by app.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
